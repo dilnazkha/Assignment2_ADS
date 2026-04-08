@@ -239,8 +239,8 @@ public class BankSystem {
     static void showArrayAccounts() {
         BankAccount[] arr = {
                 new BankAccount(1, "Ali", 100000),
-                new BankAccount(2, "Sara", 200000),
-                new BankAccount(3, "John", 150000)
+                new BankAccount(2, "Altynbek", 200000),
+                new BankAccount(3, "Altyn", 150000)
         };
 
         System.out.println("\nArray Accounts:");
