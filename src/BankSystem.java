@@ -17,7 +17,15 @@ public class BankSystem {
             System.out.println("4 – Show Array Accounts");
             System.out.println("5 – Exit");
 
-            int choice = sc.nextInt();
+            int choice;
+
+            try {
+                choice = sc.nextInt();
+            } catch (Exception e) {
+                System.out.println("Invalid input! Please enter a number.");
+                sc.nextLine();
+                continue;
+            }
 
             switch (choice) {
                 case 1 -> bankMenu();
@@ -25,6 +33,7 @@ public class BankSystem {
                 case 3 -> adminMenu();
                 case 4 -> showArrayAccounts();
                 case 5 -> System.exit(0);
+                default -> System.out.println("Invalid menu option");
             }
         }
     }
@@ -38,7 +47,15 @@ public class BankSystem {
         System.out.println("6 Add Bill");
         System.out.println("7 Search Account");
 
-        int c = sc.nextInt();
+        int c;
+
+        try {
+            c = sc.nextInt();
+        } catch (Exception e) {
+            System.out.println("Invalid input!");
+            sc.nextLine();
+            return;
+        }
 
         switch (c) {
             case 1 -> addAccount();
@@ -48,18 +65,29 @@ public class BankSystem {
             case 5 -> requestAccount();
             case 6 -> addBill();
             case 7 -> searchAccount();
+            default -> System.out.println("Invalid menu option");
         }
     }
     static void addAccount() {
-        System.out.print("Enter account number: ");
-        int accNum = sc.nextInt();
-        sc.nextLine();
+        int accNum;
+        String name;
+        double balance;
 
-        System.out.print("Enter username: ");
-        String name = sc.nextLine();
+        try {
+            System.out.print("Enter account number: ");
+            accNum = sc.nextInt();
+            sc.nextLine();
 
-        System.out.print("Enter balance: ");
-        double balance = sc.nextDouble();
+            System.out.print("Enter username: ");
+            name = sc.nextLine();
+
+            System.out.print("Enter balance: ");
+            balance = sc.nextDouble();
+        } catch (Exception e) {
+            System.out.println("Invalid input!");
+            sc.nextLine();
+            return;
+        }
 
         accounts.add(new BankAccount(accNum, name, balance));
         System.out.println("Account added successfully");
@@ -82,17 +110,23 @@ public class BankSystem {
         sc.nextLine();
         System.out.print("Enter username: ");
         String name = sc.nextLine();
-
         BankAccount acc = findAccount(name);
-
         if (acc != null) {
+            double amount;
             System.out.print("Deposit amount: ");
-            double amount = sc.nextDouble();
-
+            try {
+                amount = sc.nextDouble();
+            } catch (Exception e) {
+                System.out.println("Invalid amount!");
+                sc.nextLine();
+                return;
+            }
             acc.balance += amount;
             history.push("Deposit " + amount + " to " + name);
 
             System.out.println("New balance: " + acc.balance);
+        } else {
+            System.out.println("Account not found");
         }
     }
 
@@ -104,14 +138,26 @@ public class BankSystem {
         BankAccount acc = findAccount(name);
 
         if (acc != null) {
+            double amount;
+
             System.out.print("Withdraw amount: ");
-            double amount = sc.nextDouble();
+            try {
+                amount = sc.nextDouble();
+            } catch (Exception e) {
+                System.out.println("Invalid amount!");
+                sc.nextLine();
+                return;
+            }
 
             if (acc.balance >= amount) {
                 acc.balance -= amount;
                 history.push("Withdraw " + amount + " from " + name);
                 System.out.println("New balance: " + acc.balance);
+            } else {
+                System.out.println("Insufficient balance");
             }
+        } else {
+            System.out.println("Account not found");
         }
     }
     static void requestAccount() {
@@ -146,7 +192,15 @@ public class BankSystem {
         System.out.println("4 Undo transaction");
         System.out.println("5 Show history");
 
-        int c = sc.nextInt();
+        int c;
+
+        try {
+            c = sc.nextInt();
+        } catch (Exception e) {
+            System.out.println("Invalid input!");
+            sc.nextLine();
+            return;
+        }
 
         switch (c) {
             case 1 -> {
@@ -155,11 +209,13 @@ public class BankSystem {
                 String name = sc.nextLine();
                 BankAccount acc = findAccount(name);
                 if (acc != null) System.out.println(acc.balance);
+                else System.out.println("Account not found");
             }
             case 2 -> withdraw();
             case 3 -> System.out.println(history.peek());
             case 4 -> System.out.println("Undo → " + history.pop());
             case 5 -> history.display();
+            default -> System.out.println("Invalid menu option");
         }
     }
 
@@ -169,13 +225,20 @@ public class BankSystem {
         System.out.println("3 Process Bills");
         System.out.println("4 Show Bills");
 
-        int c = sc.nextInt();
-
+        int c;
+        try {
+            c = sc.nextInt();
+        } catch (Exception e) {
+            System.out.println("Invalid input!");
+            sc.nextLine();
+            return;
+        }
         switch (c) {
             case 1 -> processRequest();
             case 2 -> System.out.println(accountRequests.size());
             case 3 -> processBill();
             case 4 -> System.out.println(billQueue);
+            default -> System.out.println("Invalid menu option");
         }
     }
     static void processRequest() {
